@@ -1,0 +1,4 @@
+   5000: global: Router[0] Consuming:system.ruby.network.ext_links00.network_links0 Width: 16 Flit:[flit:: PacketId=1 Id=0 Type=0 Size=5 Vnet=2 VC=8 Src NI=0 Src Router=0 Dest NI=18 Dest Router=2 Set Time=5000 Width=16 ]
+   7000: global: Router[1] Consuming:system.ruby.network.int_links00.network_link Width: 16 Flit:[flit:: PacketId=1 Id=0 Type=0 Size=5 Vnet=2 VC=8 Src NI=0 Src Router=0 Dest NI=18 Dest Router=2 Set Time=7000 Width=16 ]
+  12000: global: Router[2] Consuming:system.ruby.network.int_links01.network_link Width: 16 Flit:[flit:: PacketId=1 Id=0 Type=0 Size=5 Vnet=2 VC=8 Src NI=0 Src Router=0 Dest NI=18 Dest Router=2 Set Time=12000 Width=16 ]
+  14000: system.ruby.network.netifs18: Recieved flit:[flit:: PacketId=1 Id=0 Type=0 Size=5 Vnet=2 VC=8 Src NI=0 Src Router=0 Dest NI=18 Dest Router=2 Set Time=14000 Width=16 ]

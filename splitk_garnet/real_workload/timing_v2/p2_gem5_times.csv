@@ -1,0 +1,7 @@
+phase,placement,predicted,measured,selected,path
+cyclic,0123,909,909,0,pacing_v1/verified_runs/runs/r50_conv4_3x3_stripes_cyclic_s16_period2/0123
+cyclic,0132,872,872,1,pacing_v1/verified_runs/runs/r50_conv4_3x3_stripes_cyclic_s16_period2/0132
+cyclic,0312,882,882,0,pacing_v1/verified_runs/runs/r50_conv4_3x3_stripes_cyclic_s16_period2/0312
+cyclic_reverse,0123,872,872,1,pacing_v1/verified_runs/runs/r50_conv4_3x3_stripes_cyclic_reverse_s16_period2/0123
+cyclic_reverse,0132,913,913,0,pacing_v1/verified_runs/runs/r50_conv4_3x3_stripes_cyclic_reverse_s16_period2/0132
+cyclic_reverse,0312,890,890,0,pacing_v1/verified_runs/runs/r50_conv4_3x3_stripes_cyclic_reverse_s16_period2/0312

@@ -1,0 +1,45 @@
+# Python transient files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local simulator and build products
+/outputs/
+**/runs/
+**/runs/**
+*.log
+*.log.gz
+*.core
+core
+/build/
+/gem5-build/
+
+# Keep the six compact source scenarios and summaries used by the reports.
+!splitk_garnet/real_workload/timing_gem5_v2/runs/
+splitk_garnet/real_workload/timing_gem5_v2/runs/**
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/
+splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/**
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/0123/
+splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/0123/**
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/0123/scenario.json
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/0123/scheduled_summary.json
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/1230/
+splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/1230/**
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/1230/scenario.json
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/1230/scheduled_summary.json
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/2301/
+splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/2301/**
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/2301/scenario.json
+!splitk_garnet/real_workload/timing_gem5_v2/runs/k8_F0/2301/scheduled_summary.json
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary generated report PDFs, preserving report-generation source code
+**/tmp/pdfs/*/*.pdf

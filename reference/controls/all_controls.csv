@@ -1,0 +1,20 @@
+n,policy,active,target,first,idle,last
+8,volume,C0 C1 C2 C3,3,86,79,2124
+8,matched,C0 C1 C2 C3,3,86,287,2332
+16,volume,C0 C1 C2 C3,1,14,147,3310
+16,matched,C0 C1 C2 C3,1,14,1542,4705
+16,matched,C0 C1,1,14,147,3310
+16,matched,C0 C1 C2,1,14,1335,4498
+16,matched,C0 C1 C3,1,14,1764,4927
+16,matched,C1,1,14,19,3182
+16,matched,C1 C2,1,14,19,3182
+16,matched,C1 C3,1,14,1459,4622
+16,volume,C0 C1,1,14,147,3310
+16,volume,C0 C1 C2,1,14,147,3310
+16,volume,C0 C1 C3,1,14,147,3310
+8,matched,C0 C1 C3,3,86,37,2082
+8,matched,C2 C3,3,86,287,2332
+8,matched,C3,3,86,37,2082
+8,volume,C0 C1 C3,3,86,69,2114
+8,volume,C2 C3,3,86,79,2124
+8,volume,C3,3,86,69,2114

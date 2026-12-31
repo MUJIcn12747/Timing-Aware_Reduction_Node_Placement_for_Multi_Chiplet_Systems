@@ -1,0 +1,149 @@
+{
+  "name": "k8_F0",
+  "foreground_blocks": [
+    {
+      "start": 0,
+      "start_by_chiplet": [
+        0,
+        816,
+        592,
+        296
+      ],
+      "count": 42,
+      "period": 1
+    },
+    {
+      "start": 0,
+      "start_by_chiplet": [
+        224,
+        0,
+        816,
+        520
+      ],
+      "count": 42,
+      "period": 1
+    },
+    {
+      "start": 72,
+      "start_by_chiplet": [
+        520,
+        296,
+        72,
+        816
+      ],
+      "count": 56,
+      "period": 1
+    },
+    {
+      "start": 72,
+      "start_by_chiplet": [
+        816,
+        592,
+        368,
+        72
+      ],
+      "count": 56,
+      "period": 1
+    }
+  ],
+  "background": [],
+  "sim_cycles": 6952,
+  "workload": {
+    "model": "ResNet-50",
+    "operator": "conv4_x 3x3, stride 1",
+    "input_shape": [
+      1,
+      256,
+      14,
+      14
+    ],
+    "output_shape": [
+      1,
+      256,
+      14,
+      14
+    ],
+    "kernel": [
+      3,
+      3
+    ],
+    "gemm_MKN": [
+      196,
+      2304,
+      256
+    ],
+    "split_k_chiplets": 4,
+    "accumulator_bytes": 4,
+    "payload_bytes_per_simulated_packet": 64,
+    "flits_per_packet": 5,
+    "packet_count_scale": 16,
+    "simulated_foreground_packets": 588,
+    "raw_foreground_packets": 9408,
+    "layout": "stripes",
+    "tiles": [
+      {
+        "block": 0,
+        "height": 3,
+        "width": 14,
+        "partial_sum_bytes_per_source": 43008,
+        "raw_packets_per_source": 672,
+        "simulated_packets_per_source": 42,
+        "represented_bytes": 43008
+      },
+      {
+        "block": 1,
+        "height": 3,
+        "width": 14,
+        "partial_sum_bytes_per_source": 43008,
+        "raw_packets_per_source": 672,
+        "simulated_packets_per_source": 42,
+        "represented_bytes": 43008
+      },
+      {
+        "block": 2,
+        "height": 4,
+        "width": 14,
+        "partial_sum_bytes_per_source": 57344,
+        "raw_packets_per_source": 896,
+        "simulated_packets_per_source": 56,
+        "represented_bytes": 57344
+      },
+      {
+        "block": 3,
+        "height": 4,
+        "width": 14,
+        "partial_sum_bytes_per_source": 57344,
+        "raw_packets_per_source": 896,
+        "simulated_packets_per_source": 56,
+        "represented_bytes": 57344
+      }
+    ],
+    "task_order": "F0",
+    "controlled_compute_duration_by_block": [
+      224,
+      224,
+      296,
+      296
+    ],
+    "compute_schedule_note": "F is cyclic, R reverses the cyclic list. source_columns assigns these lists to chips. Durations equal k times 28,28,37,37. Normalized time zero before delays.",
+    "timing_origin": "Controlled phase variable. Not measured DNN execution timing.",
+    "scaling_note": "Packet-count scaling reduces absolute network load. Full-scale latency cannot be inferred by multiplying cycles.",
+    "model_evidence": {
+      "status": "Published architecture dimensions only; no model file verified",
+      "source": "https://arxiv.org/abs/1512.03385"
+    },
+    "source_columns": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "compute_multiplier": 8,
+    "chiplet_start_delays": [
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

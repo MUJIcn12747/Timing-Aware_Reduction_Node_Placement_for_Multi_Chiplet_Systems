@@ -1,0 +1,24 @@
+{
+  "xy": {
+    "timing": 1087.25,
+    "volume": 1215.75,
+    "fixed_placement": "2301",
+    "fixed": 1196.75,
+    "wrong": 1266.8333333333333,
+    "gain_over_volume_pct": 10.569607238330248,
+    "gain_over_fixed_pct": 9.149780655943186,
+    "crossover_vs_fixed_pct": 60.97447795823668,
+    "crossover_vs_volume_pct": 71.55452436194899
+  },
+  "table": {
+    "timing": 996.375,
+    "volume": 1184.0,
+    "fixed_placement": "1230",
+    "fixed": 1164.5,
+    "wrong": 1229.875,
+    "gain_over_volume_pct": 15.846706081081086,
+    "gain_over_fixed_pct": 14.43752683555174,
+    "crossover_vs_fixed_pct": 72.00214132762312,
+    "crossover_vs_volume_pct": 80.35331905781584
+  }
+}

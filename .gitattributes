@@ -1,0 +1,19 @@
+* text=auto
+
+*.py text eol=lf
+*.cc text eol=lf
+*.hh text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+
+# Preserve source profile file bytes for their embedded SHA checks
+splitk_garnet/real_workload/profiles_s16/*.json -text
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttc binary

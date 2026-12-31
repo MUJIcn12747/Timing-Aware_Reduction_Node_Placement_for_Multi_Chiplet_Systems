@@ -1,0 +1,343 @@
+{
+  "format_version": 1,
+  "packet_count_scale": 16,
+  "accumulator_bytes": 4,
+  "profiles": [
+    {
+      "name": "r50_conv4_3x3_quadrants_sync_s16",
+      "layout": "quadrants",
+      "phase": "sync",
+      "path": "r50_conv4_3x3_quadrants_sync_s16.json",
+      "sha256": "3ed0edd41ff7cba5e1f8db92bc81d3d6f42014013d585530140388513bf83203",
+      "foreground_packets": 588,
+      "selections": {
+        "volume": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            98,
+            115248
+          ]
+        },
+        "temporal": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            228,
+            502,
+            101136
+          ]
+        },
+        "temporal_finish": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            502,
+            228,
+            101136,
+            98,
+            115248
+          ]
+        },
+        "round_robin": {
+          "placement": "0123",
+          "tie_count": 1
+        }
+      }
+    },
+    {
+      "name": "r50_conv4_3x3_quadrants_staggered_s16",
+      "layout": "quadrants",
+      "phase": "staggered",
+      "path": "r50_conv4_3x3_quadrants_staggered_s16.json",
+      "sha256": "1f9c538f4dbf4ae9bd41841f3b31d4f290041a94863509dcb7f27ae0b79402b5",
+      "foreground_packets": 588,
+      "selections": {
+        "volume": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            98,
+            115248
+          ]
+        },
+        "temporal": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            228,
+            582,
+            101136
+          ]
+        },
+        "temporal_finish": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            582,
+            228,
+            101136,
+            98,
+            115248
+          ]
+        },
+        "round_robin": {
+          "placement": "0123",
+          "tie_count": 1
+        }
+      }
+    },
+    {
+      "name": "r50_conv4_3x3_quadrants_cyclic_s16",
+      "layout": "quadrants",
+      "phase": "cyclic",
+      "path": "r50_conv4_3x3_quadrants_cyclic_s16.json",
+      "sha256": "b98826a23c400daab3aee0c01168554038ec470e546e98a175f353c6d2e8135d",
+      "foreground_packets": 588,
+      "selections": {
+        "volume": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            98,
+            115248
+          ]
+        },
+        "temporal": {
+          "placement": "2301",
+          "tie_count": 1,
+          "score": [
+            196,
+            502,
+            88592
+          ]
+        },
+        "temporal_finish": {
+          "placement": "2301",
+          "tie_count": 1,
+          "score": [
+            502,
+            196,
+            88592,
+            98,
+            115248
+          ]
+        },
+        "round_robin": {
+          "placement": "0123",
+          "tie_count": 1
+        }
+      }
+    },
+    {
+      "name": "r50_conv4_3x3_quadrants_cyclic_reverse_s16",
+      "layout": "quadrants",
+      "phase": "cyclic_reverse",
+      "path": "r50_conv4_3x3_quadrants_cyclic_reverse_s16.json",
+      "sha256": "afcd79525744f6f75e059841526da927ea4ef1479a472faf138c5eea245127d7",
+      "foreground_packets": 588,
+      "selections": {
+        "volume": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            98,
+            115248
+          ]
+        },
+        "temporal": {
+          "placement": "3012",
+          "tie_count": 1,
+          "score": [
+            196,
+            502,
+            88592
+          ]
+        },
+        "temporal_finish": {
+          "placement": "3012",
+          "tie_count": 1,
+          "score": [
+            502,
+            196,
+            88592,
+            98,
+            115248
+          ]
+        },
+        "round_robin": {
+          "placement": "0123",
+          "tie_count": 1
+        }
+      }
+    },
+    {
+      "name": "r50_conv4_3x3_stripes_sync_s16",
+      "layout": "stripes",
+      "phase": "sync",
+      "path": "r50_conv4_3x3_stripes_sync_s16.json",
+      "sha256": "2b0baa9c6f469aa87487066044c18f38a3847b8e55a6777ce3889f2d16f45749",
+      "foreground_packets": 588,
+      "selections": {
+        "volume": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            112,
+            117600
+          ]
+        },
+        "temporal": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            263,
+            572,
+            103292
+          ]
+        },
+        "temporal_finish": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            572,
+            263,
+            103292,
+            112,
+            117600
+          ]
+        },
+        "round_robin": {
+          "placement": "0123",
+          "tie_count": 1
+        }
+      }
+    },
+    {
+      "name": "r50_conv4_3x3_stripes_staggered_s16",
+      "layout": "stripes",
+      "phase": "staggered",
+      "path": "r50_conv4_3x3_stripes_staggered_s16.json",
+      "sha256": "0fc6cdf52b4d4b05c258c268bafa97d3b77fca79f1e567effb8540660fa8f9d7",
+      "foreground_packets": 588,
+      "selections": {
+        "volume": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            112,
+            117600
+          ]
+        },
+        "temporal": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            263,
+            652,
+            103292
+          ]
+        },
+        "temporal_finish": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            652,
+            263,
+            103292,
+            112,
+            117600
+          ]
+        },
+        "round_robin": {
+          "placement": "0123",
+          "tie_count": 1
+        }
+      }
+    },
+    {
+      "name": "r50_conv4_3x3_stripes_cyclic_s16",
+      "layout": "stripes",
+      "phase": "cyclic",
+      "path": "r50_conv4_3x3_stripes_cyclic_s16.json",
+      "sha256": "13eb91aade94fa02e14699b67d3f176b7e8fa85b966de66ce9fa8dabee87fed8",
+      "foreground_packets": 588,
+      "selections": {
+        "volume": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            112,
+            117600
+          ]
+        },
+        "temporal": {
+          "placement": "2301",
+          "tie_count": 1,
+          "score": [
+            226,
+            581,
+            90552
+          ]
+        },
+        "temporal_finish": {
+          "placement": "2301",
+          "tie_count": 1,
+          "score": [
+            581,
+            226,
+            90552,
+            112,
+            117600
+          ]
+        },
+        "round_robin": {
+          "placement": "0123",
+          "tie_count": 1
+        }
+      }
+    },
+    {
+      "name": "r50_conv4_3x3_stripes_cyclic_reverse_s16",
+      "layout": "stripes",
+      "phase": "cyclic_reverse",
+      "path": "r50_conv4_3x3_stripes_cyclic_reverse_s16.json",
+      "sha256": "f7acae7951d19ca523e1686489dca90701dfc5bcae4f2d2561f5939c85278b85",
+      "foreground_packets": 588,
+      "selections": {
+        "volume": {
+          "placement": "0123",
+          "tie_count": 16,
+          "score": [
+            112,
+            117600
+          ]
+        },
+        "temporal": {
+          "placement": "3210",
+          "tie_count": 1,
+          "score": [
+            226,
+            637,
+            90552
+          ]
+        },
+        "temporal_finish": {
+          "placement": "3012",
+          "tie_count": 1,
+          "score": [
+            581,
+            235,
+            90678,
+            112,
+            117600
+          ]
+        },
+        "round_robin": {
+          "placement": "0123",
+          "tie_count": 1
+        }
+      }
+    }
+  ]
+}

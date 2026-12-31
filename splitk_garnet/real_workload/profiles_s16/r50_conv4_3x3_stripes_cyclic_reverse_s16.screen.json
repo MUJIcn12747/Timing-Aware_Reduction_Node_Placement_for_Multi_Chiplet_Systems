@@ -1,0 +1,589 @@
+{
+  "status": "Python predictions only. No gem5 latency results.",
+  "selections": {
+    "volume": {
+      "placement": "0123",
+      "tie_count": 16,
+      "score": [
+        112,
+        117600
+      ]
+    },
+    "temporal": {
+      "placement": "3210",
+      "tie_count": 1,
+      "score": [
+        226,
+        637,
+        90552
+      ]
+    },
+    "temporal_finish": {
+      "placement": "3012",
+      "tie_count": 1,
+      "score": [
+        581,
+        235,
+        90678,
+        112,
+        117600
+      ]
+    },
+    "round_robin": {
+      "placement": "0123",
+      "tie_count": 1
+    }
+  },
+  "candidates": [
+    {
+      "placement": "0123",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        618,
+        100380
+      ],
+      "temporal_finish_score": [
+        618,
+        280,
+        100380,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "0132",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        635,
+        100380
+      ],
+      "temporal_finish_score": [
+        635,
+        280,
+        100380,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "0213",
+      "volume_score": [
+        112,
+        137200
+      ],
+      "legacy_temporal_score": [
+        280,
+        647,
+        119447
+      ],
+      "temporal_finish_score": [
+        647,
+        280,
+        119447,
+        112,
+        137200
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "0231",
+      "volume_score": [
+        112,
+        137200
+      ],
+      "legacy_temporal_score": [
+        280,
+        654,
+        122128
+      ],
+      "temporal_finish_score": [
+        654,
+        280,
+        122128,
+        112,
+        137200
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "0312",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        235,
+        581,
+        95214
+      ],
+      "temporal_finish_score": [
+        581,
+        235,
+        95214,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "0321",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        654,
+        100254
+      ],
+      "temporal_finish_score": [
+        654,
+        280,
+        100254,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "1023",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        618,
+        100380
+      ],
+      "temporal_finish_score": [
+        618,
+        280,
+        100380,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "1032",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        635,
+        100380
+      ],
+      "temporal_finish_score": [
+        635,
+        280,
+        100380,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "1203",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        598,
+        99022
+      ],
+      "temporal_finish_score": [
+        598,
+        280,
+        99022,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "1230",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        637,
+        100254
+      ],
+      "temporal_finish_score": [
+        637,
+        280,
+        100254,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "1302",
+      "volume_score": [
+        112,
+        137200
+      ],
+      "legacy_temporal_score": [
+        280,
+        626,
+        121131
+      ],
+      "temporal_finish_score": [
+        626,
+        280,
+        121131,
+        112,
+        137200
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "1320",
+      "volume_score": [
+        112,
+        137200
+      ],
+      "legacy_temporal_score": [
+        280,
+        637,
+        121098
+      ],
+      "temporal_finish_score": [
+        637,
+        280,
+        121098,
+        112,
+        137200
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "2013",
+      "volume_score": [
+        112,
+        137200
+      ],
+      "legacy_temporal_score": [
+        280,
+        647,
+        117666
+      ],
+      "temporal_finish_score": [
+        647,
+        280,
+        117666,
+        112,
+        137200
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "2031",
+      "volume_score": [
+        112,
+        137200
+      ],
+      "legacy_temporal_score": [
+        280,
+        654,
+        120347
+      ],
+      "temporal_finish_score": [
+        654,
+        280,
+        120347,
+        112,
+        137200
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "2103",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        598,
+        97342
+      ],
+      "temporal_finish_score": [
+        598,
+        280,
+        97342,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "2130",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        637,
+        98574
+      ],
+      "temporal_finish_score": [
+        637,
+        280,
+        98574,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "2301",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        654,
+        97216
+      ],
+      "temporal_finish_score": [
+        654,
+        280,
+        97216,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "2310",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        226,
+        637,
+        93408
+      ],
+      "temporal_finish_score": [
+        637,
+        226,
+        93408,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "3012",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        235,
+        581,
+        90678
+      ],
+      "temporal_finish_score": [
+        581,
+        235,
+        90678,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "3021",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        654,
+        95718
+      ],
+      "temporal_finish_score": [
+        654,
+        280,
+        95718,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "3102",
+      "volume_score": [
+        112,
+        137200
+      ],
+      "legacy_temporal_score": [
+        280,
+        626,
+        118398
+      ],
+      "temporal_finish_score": [
+        626,
+        280,
+        118398,
+        112,
+        137200
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "3120",
+      "volume_score": [
+        112,
+        137200
+      ],
+      "legacy_temporal_score": [
+        280,
+        637,
+        118365
+      ],
+      "temporal_finish_score": [
+        637,
+        280,
+        118365,
+        112,
+        137200
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "3201",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        280,
+        654,
+        94360
+      ],
+      "temporal_finish_score": [
+        654,
+        280,
+        94360,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    },
+    {
+      "placement": "3210",
+      "volume_score": [
+        112,
+        117600
+      ],
+      "legacy_temporal_score": [
+        226,
+        637,
+        90552
+      ],
+      "temporal_finish_score": [
+        637,
+        226,
+        90552,
+        112,
+        117600
+      ],
+      "packets": 588,
+      "flit_hops": 7840,
+      "cross_chiplet_flit_hops": 3920
+    }
+  ],
+  "minimum_predicted_finish": 581,
+  "primary_finish_tie_count": 2,
+  "volume_optimal_placements": [
+    "0123",
+    "0132",
+    "0312",
+    "0321",
+    "1023",
+    "1032",
+    "1203",
+    "1230",
+    "2103",
+    "2130",
+    "2301",
+    "2310",
+    "3012",
+    "3021",
+    "3201",
+    "3210"
+  ],
+  "equal_flit_hops": true,
+  "equal_cross_chiplet_flit_hops": true
+}
