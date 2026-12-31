@@ -53,6 +53,30 @@ The second command writes a fresh `outputs/study-*/` directory with per-case res
 python3 -B tools/check_results.py
 ```
 
+## Improved XY placement on 8 and 16 chiplets
+
+[Presentation](docs/presentation.pptx) · [Algorithm and reproduction](placement_v2/README.md) · [Results](reference/placement_v2/summary.csv) · [All 80 decisions](reference/placement_v2/detail.csv)
+
+The selector compares a static traffic assignment and a late-local assignment with up to two additional placements from pair swaps. It predicts contention at flit granularity before selecting a placement. Measured times are used only for evaluation. Of the 80 evaluated schedules, 70 selected placements already had measurements and 10 required additional gem5 runs.
+
+| XY workload | Chiplets | Original gate vs. volume | Improved vs. volume | Faster / tied / slower vs. volume |
+|---|---:|---:|---:|---:|
+| One block per chiplet | 8 | 6.25% | 10.62% | 12 / 4 / 0 |
+| One block per chiplet | 16 | 0.00% | 0.34% | 3 / 29 / 0 |
+| Four blocks | 8 | 0.00% | 0.52% | 2 / 6 / 0 |
+| Four blocks | 16 | 0.00% | 1.08% | 2 / 6 / 0 |
+| Four blocks with delayed final tasks | 8 | 12.99% | 12.99% | 8 / 0 / 0 |
+| Four blocks with delayed final tasks | 16 | 7.30% | 7.30% | 8 / 0 / 0 |
+
+The reported reduction is one minus the ratio of mean batch times. This retrospective comparison covers XY only and excludes offline decision time. Recompute all placements and check the archived measurements from the repository root.
+
+```bash
+plan_dir="$(python3 -B placement_v2/plan.py --jobs 2)"
+python3 -B placement_v2/validate.py "$plan_dir" --replay
+# With gem5 installed, rerun the ten newly selected placements
+python3 -B placement_v2/validate.py "$plan_dir" --jobs 2
+```
+
 ## Direct extension to 8 and 16 chiplets
 
 The main extension assigns one output block per chiplet. It uses the original local readiness score with a maximum-weight assignment and never reads measured times to make decisions. The `gated` policy checks the threshold first. The `latest` control always applies the matching. Both use the same fixed schedule as the `volume` baseline.
@@ -96,7 +120,7 @@ This score is a selector, not a cycle-accurate queue simulator. `flit_model.py` 
 
 The main eight-schedule data set contains measured timing, volume-selected, and fixed-placement comparisons. With correct schedules, the timing choice averaged 1,087.25 cycles versus 1,215.75 for the XY volume choice and 1,196.75 for fixed placement 2301. In TABLE, it averaged 996.375 cycles versus 1,184.00 for volume selection and 1,164.50 for the best fixed placement 1230. The simulated error model swaps the plan among same-direction schedules. The mean advantage over the fixed placement reaches zero at 60.97% wrong schedules for XY and 72.00% for TABLE.
 
-### N blocks on N chiplets
+### Original gate with N blocks on N chiplets
 
 The extension keeps the per-chiplet schedule at 1,040 cycles and subdivides the four original blocks. It measures network completion under controlled compute timing. It does not estimate inference speedup from adding compute resources. Each schedule uses N distinct start offsets. The Hungarian algorithm maximizes the sum of locally retained ready times in O(N³). The gate uses the timing assignment if the largest-block span exceeds (N − 2) × 5 × Q cycles, where Q is the largest per-source packet count. Otherwise the 8/16-chiplet experiment selects the static volume baseline.
 
@@ -114,6 +138,8 @@ Of 384 runs, 241 drained by 8,192 cycles. All rows are retained. Means use only 
 Use `python3 -B tools/check_results.py` to recompute the compact main-study averages and check them against the archived table. The sources and counts for recorded measurements are described in [reproduction notes](docs/REPRODUCE.md).
 
 ## Repository map
+
+- `placement_v2/` contains the improved XY selector, its planning script and its independent validation step.
 
 - `examples/` contains a small self-contained runner, a 64-case four-chiplet runner, a selected 8/16-chiplet runner, and the documented trace and link extracts.
 - `splitk_garnet/` contains the original four-chiplet workload, schedule, route and audit code.

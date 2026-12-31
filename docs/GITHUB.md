@@ -1,5 +1,7 @@
 # 项目仓库与下载方式
 
+[改进时序策略及80组XY复现步骤](../placement_v2/README.md) · [汇报幻灯片](presentation.pptx) · [六组结果](../reference/placement_v2/summary.csv)
+
 [GitHub 项目主页](https://github.com/MUJIcn12747/Timing-Aware_Reduction_Node_Placement_for_Multi_Chiplet_Systems)
 
 仓库的 `main` 分支和根目录下的 `splitk-garnet.zip` 均包含本次提交的项目代码、配置、示例、精简实测表和报告。压缩包内不再嵌套另一个压缩包。使用 Git 克隆或下载压缩包后进入项目根目录，按照[安装说明](INSTALL.md)和[复现说明](REPRODUCE.md)运行。

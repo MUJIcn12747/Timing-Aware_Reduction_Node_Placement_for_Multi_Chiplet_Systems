@@ -1,5 +1,7 @@
 # 复现实验与核对结果
 
+[改进时序策略及80组XY复现步骤](../placement_v2/README.md) · [汇报幻灯片](presentation.pptx) · [六组结果](../reference/placement_v2/summary.csv)
+
 本项目用 ResNet-50 的一层卷积构造通信需求。用计算计划推算部分和何时就绪，再由 gem5 Garnet 模拟数据传送。所有命令从仓库根目录运行，构建方法见[安装说明](INSTALL.md)。
 
 ## 1. 从卷积生成流量
