@@ -72,37 +72,31 @@ def main():
                     for r in rows(base/"runs.csv") if r["stage"]=="oracle"})
         assert all(old[k] == value for k,value in measured.items())
         print("fresh reproduction: 64/64 rows match historical XY and TABLE measurements")
-    cases = rows(ROOT / "reference/seeds/by_case.csv")
-    raw = rows(ROOT / "reference/seeds/measurements.csv")
-    assert len(raw) == 240 and sum(r["status"]=="complete" for r in raw)==233
-    scale = rows(ROOT / "reference/seeds/summary.csv")
-    for n in (8, 16):
-        ref = next(r for r in scale if r["n"] == str(n) and r["seed"] == "all"
-                   and r["policy"] == "fixed")
-        lookup = next(r for r in scale if r["n"] == str(n) and r["seed"] == "all"
-                      and r["policy"] == "lookup")
-        common = [r for r in cases if r["n"] == str(n) and r["common"] == "1"]
-        assert len(common)==int(ref["common"])
-        v,f,t = [mean(float(r[k]) for r in common) for k in ("volume","fixed","lookup")]
-        assert close(100*(1-f/v),float(ref["gain_vs_volume"]))
-        assert close(100*(1-t/f),float(lookup["gain_vs_fixed"]))
-        print(f"{n} chiplets: common fixed samples={ref['common']}, "
-              f"lookup samples={lookup['common']}, "
-              f"fixed_gain_vs_volume={float(ref['gain_vs_volume']):.2f}%, "
-              f"lookup_gain_vs_fixed={float(lookup['gain_vs_fixed']):.2f}%")
-    valid = rows(ROOT / "reference/switch/validation_summary.csv")
-    for r in valid:
-        if r["seed"] == "both":
-            pairs = [a for a in rows(ROOT/"reference/switch/all_orders.csv")
-                     if a["n"]==r["n"] and a["fixed"] and a["selected"]]
-            assert len(pairs) == int(r["finished"])
-            x, y = [sum(float(a[k]) for a in pairs) for k in ("fixed","selected")]
-            assert close(100*(1-y/x),float(r["gain"]))
-            print(f"{r['n']} chiplets independent-seed rows: planned={r['planned']}, "
-                  f"finished={r['finished']}, gain_vs_fixed={float(r['gain']):.2f}%, "
-                  f"wins/ties/losses={r['wins']}/{r['ties']}/{r['losses']}")
-    print("PASS compact-table cross-checks")
 
+    # Match each observation to the placement recomputed from its schedule.
+    sys.path.insert(0,str(ROOT/'chiplet_scale_v1/direct'))
+    from study import plan
+    from analyze import summarize
+    direct = ROOT / "reference/direct"
+    observed = rows(direct/'measurements.csv')
+    tests = list(plan())
+    assert len(observed)==len(tests)==384
+    for r,s in zip(observed,tests):
+        assert tuple(r[k] for k in ('n','route','seed','order'))==(
+            str(s['n']),s['route'],str(s['table_seed']),s['order'])
+        assert r['policies']=='+'.join(s['policies'])
+        assert r['owners']=='-'.join(map(str,s['owners']))
+        assert (int(r['span']),int(r['threshold']))==(s['span'],s['threshold'])
+        if r['status']=='ok':
+            assert int(r['local'])==max(s['ready'][b][o] for b,o in enumerate(s['owners']))
+            assert int(r['tail'])==int(r['first'])+int(r['idle'])-1+5*sum(
+                f['count'] for f in s['flows'] if f['block']==int(r['critical']))
+    summary = summarize(observed)
+    assert rows(direct/'summary.csv')==[{k:str(v) for k,v in r.items()} for r in summary]
+    for r in summary:
+        if r['seed']=='all':
+            print("{n} {route} {policy}: paired={paired}/{planned}, gain={gain_pct}%".format(**r))
+    print('Verified 384 direct runs, including explicit incomplete entries.')
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

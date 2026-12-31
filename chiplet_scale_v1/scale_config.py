@@ -41,12 +41,13 @@ args.routing_algorithm=int(spec['route']=='xy')
 def chip(a):
     return (a//cols//2)*(cols//2)+(a%cols//2)
 stop=spec['stop']*1000
-sources={f['src']:f for f in spec['flows']}
-assert len(sources)==len(spec['flows'])==4*(n-1)
+sources = [[] for _ in range(total)]
+for f in sorted(spec['flows'], key=lambda f: (f['start'], f['block'])):
+    sources[f['src']].append(f)
+assert len(spec['flows']) == len(spec['owners'])*(n-1)
 testers=[]
 for i in range(total):
-    flow=sources.get(i)
-    schedule='' if flow is None else "{start}:{dst}:{count}:F".format(**flow)
+    schedule = ';'.join("{start}:{dst}:{count}:F".format(**f) for f in sources[i])
     testers.append(GarnetSyntheticTraffic(single_dest=0,num_packets_max=0,inj_rate=0.0,
         traffic_schedule=schedule, inj_vnet=2,precision=7,block_offset=6,num_dest=total,
         sim_cycles=stop,traffic_type='uniform_random'))
@@ -107,5 +108,11 @@ root = Root(full_system=False, system=system)
 m5.ticks.setGlobalFrequency('1ps')
 m5.instantiate()
 
+if spec.get('table_seed'):
+    import ctypes
+    libc = ctypes.CDLL(None)
+    libc.srand.argtypes = [ctypes.c_uint]
+    libc.srand.restype = None
+    libc.srand(spec['table_seed'])
 exit_event=m5.simulate(stop+1000)
 print('Simulation stop tick:',m5.curTick(),exit_event.getCause())

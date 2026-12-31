@@ -1,11 +1,11 @@
-# 发布到 GitHub
+# 项目仓库与下载方式
 
-这个目录是项目源码和小型复现材料的本地提交准备包。本仓库不会自动创建远端仓库、选择许可或上传任何文件。
+[GitHub 项目主页](https://github.com/MUJIcn12747/Timing-Aware_Reduction_Node_Placement_for_Multi_Chiplet_Systems)
 
-1. 解压提交 ZIP，并进入解压出的 `splitk-garnet` 项目根目录。
-2. 检查 README、报告和要公开的实验数据。
-3. 发布前选择一个符合课程或组织要求的开源许可。当前包没有替原创项目选用许可证。第三方 gem5 文件保留 gem5 的版权与许可信息。
-4. 在 GitHub 网站创建空仓库，然后依照 GitHub 针对新仓库显示的命令初始化、提交和添加 remote。此步骤需使用你自己的账户。
-5. 上传已解压的项目目录内容，而非把 ZIP 当成唯一项目文件。
+仓库的 `main` 分支和根目录下的 `splitk-garnet.zip` 均包含本次提交的项目代码、配置、示例、精简实测表和报告。压缩包内不再嵌套另一个压缩包。使用 Git 克隆或下载压缩包后进入项目根目录，按照[安装说明](INSTALL.md)和[复现说明](REPRODUCE.md)运行。
 
-`.gitignore` 会排除 Python 缓存、编译产物、仿真日志和新生成的运行目录，同时放行报告依赖的六个紧凑 gem5 场景与摘要 JSON。精简 CSV、场景输入、已记录结果表和 PDF 报告都保留在 Git 追踪范围内。发布前可先用 `git status --short` 检查实际候选文件。
+- 四片工作负载可从 `examples/run.py` 开始。
+- 8 片和 16 片各汇总一个块的实验入口为 `examples/scale.py`，完整对照见 `chiplet_scale_v1/direct/study.py`。
+- 结果与统计口径见 [8 片与 16 片报告](scale-validation.pdf)和[逐项记录](../reference/direct/measurements.csv)。
+
+项目未附 gem5 编译产物、全量轨迹、字体和模型权重。第三方源文件的版权与许可信息见 [gem5 来源说明](GEM5_SOURCES.md)。本仓库未为原创部分另选许可证。

@@ -1,7 +1,0 @@
-n,order,seed,fixed,switch,saved,gain_pct,fixed_path,switch_path
-8,F3,809,2117,2047,70,3.3065658951346277,timing_value/validation/809/8_start_offsets_table_F3_1-6-5-2,timing_value/validation/809/8_start_offsets_table_F3_5-2-1-6
-8,F3,977,2116,2044,72,3.402646502835538,timing_value/validation/977/8_start_offsets_table_F3_1-6-5-2,timing_value/validation/977/8_start_offsets_table_F3_5-2-1-6
-8,R0,809,2134,2149,-15,-0.7029053420805953,timing_value/validation/809/8_start_offsets_table_R0_1-6-5-2,timing_value/validation/809/8_start_offsets_table_R0_5-2-1-6
-8,R0,977,2132,2045,87,4.080675422138835,timing_value/validation/977/8_start_offsets_table_R0_1-6-5-2,timing_value/validation/977/8_start_offsets_table_R0_5-2-1-6
-16,F1,809,4489,4588,-99,-2.2053909556694062,timing_value/validation/809/16_start_offsets_table_F1_9-6-5-10,timing_value/validation/809/16_start_offsets_table_F1_5-10-9-6
-16,F1,977,4768,4465,303,6.354865771812079,timing_value/validation/977/16_start_offsets_table_F1_9-6-5-10,timing_value/validation/977/16_start_offsets_table_F1_5-10-9-6

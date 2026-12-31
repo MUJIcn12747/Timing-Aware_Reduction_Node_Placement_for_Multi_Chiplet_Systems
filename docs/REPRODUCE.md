@@ -68,22 +68,40 @@ bash "$MP/run_step3_main.sh"
 bash "$MP/run_step4_oracle.sh"
 ```
 
-## 4. 扩展到 8、16 片
+## 4. 将原算法扩展到 N 片和 N 个输出块
 
-四个输出块保持不变。每片仍对应 2 × 2 个路由器。8 片按 2 × 4 排列，对应 4 × 8 个路由器。16 片按 4 × 4 排列，对应 8 × 8 个路由器。每块有 n − 1 个远端来源，每批共 4(n − 1) 股流、196(n − 1) 包。
+保持每片 2 × 2 个路由器，8 片为 4 × 8 路由器，16 片为 8 × 8 路由器。沿 K 维均分，单片分别负责 288 和 144 项。原有四块各自拆成 N/4 个子块，每片计算全部 N 块，并汇总其中一块。这样每块都有唯一的最晚来源，避免重复四片调度造成并列。
+
+### 输入、放置与网络
+
+- [负载与放置](../chiplet_scale_v1/direct/model.py) 把每个原块的包数按累积比例向下取整后作差。8 片各块依次为 21、21、28、28 包，重复两次。16 片为 10、10、14、14、11、11、14、14 包，重复两次。每个来源在扣除本地保留块之前一共 196 包。每批有 N(N−1) 股远端流和 196(N−1) 包。8 片共 1,372 包，16 片共 2,940 包。
+- 原块计算时长 224、224、296、296 周期均分给对应子块，单片总计划时长固定 1,040 周期，时刻从首份部分和就绪算起。此为控制通信时序的假设，未按算力随片数增加缩短总计算时间。Fj 中芯粒 c 从块 (c+j) mod N 正向轮转，Rj 则将该序列反向。每种规模覆盖全部 2N 种调度。
+- [端口与路由](../chiplet_scale_v1/scale_config.py) 用块号对 4 取余确定片内端口。同源的多股流按就绪时间依次请求，背压可推迟注入。数据与信用链路延迟片内 1 周期、片间 4 周期。使用 4 个数据 VC，每个深 4 flit。TABLE 代表等权随机最短路由。种子 307、401、503 用于该版 Garnet 的 C 随机数生成器。
+- 总量放置从顺序、逆序、平移半圈三个初始排列出发，交换两个汇总片，依次最小化预计的有向边峰值包数、包数平方和、编号序列。TABLE 对可选下一跳平分流量。它是静态局部搜索基线，未宣称全局最优。
+- 时序放置用匈牙利算法最大化各块留在本地的预计就绪时刻之和，复杂度 O(N³)。在这些输入里每行最大值唯一，各行最晚片互异，程序逐行断言最优。算法只使用计算计划。相同总包数并不保证各链路流量或总跳数相同。
+- 设 Q 为每块从单个来源接收的最大包数，D 为这些最大块在各片之间的最大就绪跨度。带门槛策略仅在 D > (N−2) × 5 × Q 时使用时序匹配。门槛近似其余 N−2 股流占用接收端的时间。四片回退到原先校准的 2301，扩展组回退到该路由下的总量放置。无门槛对照始终匹配。
+
+### 运行与核对
 
 ```bash
-python3 -B examples/scale.py plan --chips 8
+python3 -B examples/scale.py plan --chips 8 --order F0
 python3 -B examples/scale.py gem5 --chips 8 --route xy --policy gated
-python3 -B examples/scale.py plan --chips 16
-python3 -B examples/scale.py gem5 --chips 16 --route xy --policy gated
+python3 -B examples/scale.py gem5 --chips 16 --route xy --policy latest
+python3 -B chiplet_scale_v1/direct/test_direct.py
+python3 -B chiplet_scale_v1/direct/study.py --smoke --jobs 2
+python3 -B chiplet_scale_v1/direct/study.py --jobs 2
+python3 -B chiplet_scale_v1/direct/check_drain.py
+python3 -B chiplet_scale_v1/direct/analyze.py reference/direct/measurements.csv
+python3 -B tools/check_results.py
 ```
 
-单例使用 F0、base、XY。8 片实测 2103 周期，16 片实测 4607 周期，对应松弛下界 2036、4276 周期。[下界计算](../chiplet_scale_v1/design.py) 只考虑最短传播时间、就绪和接收端每周期至多一个 flit 等约束。1 − 下界/实测值是潜在节省比例的上限，并不保证能达到。
+单例可用 `--route table --seed 307` 和 `--policy volume`。运行目录随机生成，重跑不会覆盖前一批。主实验对每个调度测一次 XY 和三次 TABLE，各取总量与强制时序两个放置。门槛策略复用选中放置的记录。共 (16+32) × 4 × 2 = 384 项，241 项在 8,192 周期内收齐。单例与额外截止时间复测不计入主样本。
 
-多种子实验另用 TABLE 和不同的芯粒起始偏移。[三个路由种子](../reference/seeds/measurements.csv) 307、401、503 共测 240 项，233 项完成，7 项 16 片仿真未排空。仅比较[候选全部完成的共同样本](../reference/seeds/by_case.csv)。8 片共 24 组，16 片共 17 组。固定放置相对总量节省 4.10%、6.26%。按调度查表相对该固定放置节省 0.41%、−1.26%。
+[原始表](../reference/direct/measurements.csv) 中 owners 按块给出汇总片，policies 记录共享该放置的策略。tail 是最后一份远端尾 flit 到达周期，local 为最晚本地就绪周期，cycles 取两者较大值。peak 是最忙有向链路累计 flit，hops 和 cross 为总及跨片 flit-hop。critical 为最晚收齐远端数据的块，first 和 idle 是对应接收端首次收包的周期与中间空闲周期。multi 为实际使用多条路径的流数。未收齐时保留输入和状态，测量栏留空。
 
-[保守切换](../chiplet_scale_v1/timing_value/test_switch.py) 仅在同一调度下某候选在三个旧种子中都比固定位置快至少 1% 时才切换。用 809、977 两个新种子做[独立验证](../reference/switch/all_orders.csv)。8 片有效 15/16 组，3 胜 11 平 1 负，平均节省 0.66%。16 片有效 16/16 组，1 胜 14 平 1 负，平均节省 0.28%。多数时候沿用固定位置，增益小且对路由种子敏感。缺失样本不计为平局。这里只比较有限候选，无法断言全局最优。
+[汇总表](../reference/direct/summary.csv) 按规模、路由、调度、种子配对。仅在双方收齐时计算平均周期和胜平负。收益为 100% × (1 − 时序平均周期 / 总量平均周期)。8 片 D=892 超过 840，XY 节省 6.25%，TABLE 在 46/48 组中平均多用 13.68%。16 片 D=966 低于 980，门槛策略全回退。强制匹配在 XY 平均多用 41.17%，TABLE 仅 1/96 组双方完成，须同时报告完成率。[延长截止时间的复测](../reference/direct/drain.csv) 只观察了两个未完成样本，不能据此确定根因。
+
+早期保持四个输出块的对照可用 `python3 -B examples/scale_four_blocks.py gem5 --chips 8 --route xy --policy gated` 单独运行。该对照的 [模型](../chiplet_scale_v1/design.py) 和 [结果](../reference/scale/summary.csv) 与本节 N 块实验分开保存。
 
 ## 5. 复现范围
 

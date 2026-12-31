@@ -4,7 +4,7 @@ PKUSoc2026 Final Project
 
 **多芯粒系统中基于计算时序预测的部分和归约节点放置研究**
 
-This repository contains the course project on placing four Split-K partial-sum reductions in a chiplet network. It includes the gem5/Garnet workload and schedule extension, experiment scripts, small recorded inputs and result tables, scale-out examples, and the project reports.
+This repository contains the course project on placing Split-K partial-sum reductions on 4, 8 and 16 chiplets. It includes the gem5/Garnet workload and schedule extension, experiment scripts, small recorded inputs and result tables, scale-out examples, and the project reports.
 
 The project asks whether a placement decision can use the **planned time at which each chiplet produces a partial sum**, and how that advantage changes when the estimate is wrong. A four-chiplet XY and multi-route experiment is the main result. The 8- and 16-chiplet experiments are bounded extensions. They are provided as selected cases and compact recorded data, not as a claim that every placement was exhaustively searched.
 
@@ -53,21 +53,20 @@ The second command writes a fresh `outputs/study-*/` directory with per-case res
 python3 -B tools/check_results.py
 ```
 
-To see the scale-out inputs and bounds without gem5:
+## Direct extension to 8 and 16 chiplets
+
+The main extension assigns one output block per chiplet. It uses the original local readiness score with a maximum-weight assignment and never reads measured times to make decisions. The `gated` policy checks the threshold first. The `latest` control always applies the matching. Both use the same fixed schedule as the `volume` baseline.
 
 ```bash
-python3 -B examples/scale.py plan --chips 8 --policy gated
-python3 -B examples/scale.py plan --chips 16 --policy gated
-```
-
-Run one selected scale-out case at a time:
-
-```bash
+python3 -B examples/scale.py plan --chips 16 --order R15 --route table
 python3 -B examples/scale.py gem5 --chips 8 --route xy --policy gated
-python3 -B examples/scale.py gem5 --chips 16 --route xy --policy gated
+python3 -B examples/scale.py gem5 --chips 16 --route xy --policy latest
+python3 -B chiplet_scale_v1/direct/test_direct.py
+python3 -B chiplet_scale_v1/direct/study.py --plan
+python3 -B chiplet_scale_v1/direct/study.py --jobs 2
 ```
 
-The latter can take longer and may expose the deadlock or incomplete-drain cases recorded in the original study. A failed or incomplete case is reported and remains in its own output directory.
+Only the two gem5 examples and the last campaign require a compiled simulator. Each run uses a fresh directory under `outputs/`. The full campaign simulates 384 distinct cases. For a 12-run check first use `--smoke --jobs 2`. See [the assignment rule](chiplet_scale_v1/direct/model.py), [all observations](reference/direct/measurements.csv), [paired comparisons](reference/direct/summary.csv) and [the updated report](docs/scale-validation.pdf). The earlier four-block control is available separately as `examples/scale_four_blocks.py`.
 
 ## What the model represents
 
@@ -97,7 +96,20 @@ This score is a selector, not a cycle-accurate queue simulator. `flit_model.py` 
 
 The main eight-schedule data set contains measured timing, volume-selected, and fixed-placement comparisons. With correct schedules, the timing choice averaged 1,087.25 cycles versus 1,215.75 for the XY volume choice and 1,196.75 for fixed placement 2301. In TABLE, it averaged 996.375 cycles versus 1,184.00 for volume selection and 1,164.50 for the best fixed placement 1230. The simulated error model swaps the plan among same-direction schedules. The mean advantage over the fixed placement reaches zero at 60.97% wrong schedules for XY and 72.00% for TABLE.
 
-The scale-out data is less decisive. It contains 233 completed rows from 240 planned runs for three route seeds in the 8/16-chiplet study. Seven 16-chiplet rows did not complete, so the reports retain the shared completed sample rather than treating missing rows as successful. In a separate validation using seeds 809 and 977, the guarded selector's paired mean change versus fixed placement was +0.66% at 8 chiplets and +0.28% at 16 chiplets. Most comparisons tied. The evidence does not show that timing placement reliably improves with chiplet count.
+### N blocks on N chiplets
+
+The extension keeps the per-chiplet schedule at 1,040 cycles and subdivides the four original blocks. It measures network completion under controlled compute timing. It does not estimate inference speedup from adding compute resources. Each schedule uses N distinct start offsets. The Hungarian algorithm maximizes the sum of locally retained ready times in O(N³). The gate uses the timing assignment if the largest-block span exceeds (N − 2) × 5 × Q cycles, where Q is the largest per-source packet count. Otherwise the 8/16-chiplet experiment selects the static volume baseline.
+
+| Chiplets | Routing | Pairs completed / planned | Volume cycles | Gated cycles | Time saved |
+|---:|---|---:|---:|---:|---:|
+| 8 | XY | 16/16 | 1429.25 | 1339.88 | +6.25% |
+| 8 | TABLE | 46/48 | 1223.11 | 1390.48 | −13.68% |
+| 16 | XY | 32/32 | 1366.78 | 1366.78 | 0.00% |
+| 16 | TABLE | 49/96 | 1678.20 | 1678.20 | 0.00% |
+
+The gate selects timing on eight chiplets (892 > 840). It selects volume on sixteen (966 ≤ 980), so the 16-chiplet ties follow from using the same placement. Forcing the matching on 16-chiplet XY increases mean time by 41.17% to 1929.50 cycles. On 16-chiplet TABLE, volume completed 49/96 cases and forced matching completed 2/96. Only 1/96 pairs completed both runs. This small subset cannot establish a general latency advantage.
+
+Of 384 runs, 241 drained by 8,192 cycles. All rows are retained. Means use only pairs completed under both policies, matched by size, routing, schedule and seed. Savings use one minus the ratio of the two paired means. XY uses one deterministic run per schedule. TABLE samples seeds 307, 401 and 503. [Two extended-horizon checks](reference/direct/drain.csv) still had missing packets at 32,768 cycles.
 
 Use `python3 -B tools/check_results.py` to recompute the compact main-study averages and check them against the archived table. The sources and counts for recorded measurements are described in [reproduction notes](docs/REPRODUCE.md).
 

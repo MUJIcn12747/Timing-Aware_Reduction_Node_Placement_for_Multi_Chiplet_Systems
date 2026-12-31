@@ -97,7 +97,7 @@ def verify(d,s,out):
         cross=sum(q for (a,b),q in links.items() if chip(n,a)!=chip(n,b)),multi=multi,
         flit_load={f'{u}-{v}':k for (u,v),k in sorted(links.items())},
         endpoints=[dict(first=min(ends[b]),last=max(ends[b]),idle=max(ends[b])-min(ends[b])+1-len(ends[b]))
-                   for b in range(4)],raw_trace_sha256=digest.hexdigest(),raw_bytes=(d/'trace.log').stat().st_size)
+                   for b in range(len(s["owners"]))],raw_trace_sha256=digest.hexdigest(),raw_bytes=(d/'trace.log').stat().st_size)
     for fname in ('packets.csv.gz','simulation.log','stats.txt','config.ini'):
         dest=out/(fname if fname.endswith('gz') else fname+'.gz')
         opener=dest.open('xb') if fname.endswith('gz') else gzip.open(dest,'xb',compresslevel=2)

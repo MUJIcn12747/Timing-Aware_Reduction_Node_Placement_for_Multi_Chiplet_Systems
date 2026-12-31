@@ -1,0 +1,5 @@
+n,route,order,seed,policy,stop,expected_packets,injected,received,flits_in,flits_out
+8,table,F3,503,latest,8192,1372,1236,1123,6180,5615
+8,table,F3,503,latest,32768,1372,1236,1123,6180,5615
+16,table,F0,307,latest,8192,2940,1848,1412,9240,7060
+16,table,F0,307,latest,32768,2940,1848,1412,9240,7060
